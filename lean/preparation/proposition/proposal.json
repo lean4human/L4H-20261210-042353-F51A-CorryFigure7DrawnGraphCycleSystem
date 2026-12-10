@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Distinct vertices are adjacent except for the pairs $\\{1,4\\}$, $\\{2,5\\}$, and $\\{3,6\\}$. Thus $G$ is $K_{1,2,2,2}$, the cone over the octahedral graph.",
+      "id": "figure-graph",
+      "lean_fragment": "def CorryFigureSeven.part (v : Fin 7) : Fin 4 :=\n  if v = 0 then 0\n  else if v = 1 ∨ v = 4 then 1\n  else if v = 2 ∨ v = 5 then 2\n  else 3\n\ndef CorryFigureSeven.graph : SimpleGraph (Fin 7) where\n  Adj u v := CorryFigureSeven.part u ≠ CorryFigureSeven.part v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A circuit is the edge set of a simple cycle in $G$.",
+      "id": "graphic-circuit",
+      "lean_fragment": "∃ (v : Fin 7) (p : CorryFigureSeven.graph.Walk v v), p.IsCycle ∧ D = p.edgeSet",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cycle of the graphic matroid is a union of circuits.",
+      "id": "matroid-cycle",
+      "lean_fragment": "∀ e ∈ A, ∃ D, CorryFigureSeven.IsCircuit D ∧ e ∈ D ∧ D ⊆ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The unique union of a subfamily $\\mathcal S$ is $\\{e: \\text{exactly one } A\\in\\mathcal S \\text{ contains } e\\}$.",
+      "id": "unique-union",
+      "lean_fragment": "{e | ∃! A, A ∈ S ∧ e ∈ A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists a set $\\mathcal C$ of $12$ cycles of the graphic matroid of $G$",
+      "id": "family-size",
+      "lean_fragment": "∃ C : Set (Set (Sym2 (Fin 7))),\n    C.ncard = 12",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cycles of the graphic matroid of $G$",
+      "id": "family-members",
+      "lean_fragment": "(∀ A ∈ C, CorryFigureSeven.IsMatroidCycle A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every nonempty subfamily $\\mathcal S\\subseteq\\mathcal C$, the edges occurring in exactly one member of $\\mathcal S$ contain a circuit of that matroid.",
+      "id": "all-nonempty-subfamilies",
+      "lean_fragment": "∀ S ⊆ C, S.Nonempty →\n      ∃ D, CorryFigureSeven.IsCircuit D ∧ D ⊆ CorryFigureSeven.uniqueUnion S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-db7b412a715e8813caa18fb3ca5ec081da0667c0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the drawn adjacency and states the existence of a cycle system of size twelve. It expresses dependence by requiring a circuit in the unique union of every nonempty subfamily.",
+      "credit": "Scott Corry, Anton Dochtermann, Solís McClain, David Perkinson, and Lixing Yi give the figure and its question on p. 25 and prove the cone construction in §3.1(3), pp. 8–9.",
+      "motivation": "Figure 7 asks about a circuit system for a seven-vertex graph. The literal drawing has a universal vertex, so the authors’ cone construction settles existence for that specific graph.",
+      "statement": "Let $G$ be the simple graph drawn in Figure 7, with center $0$ and outer vertices $1,2,3,4,5,6$ in clockwise order from the leftmost vertex. Distinct vertices are adjacent except for the pairs $\\{1,4\\}$, $\\{2,5\\}$, and $\\{3,6\\}$. Thus $G$ is $K_{1,2,2,2}$, the cone over the octahedral graph. There exists a set $\\mathcal C$ of $12$ cycles of the graphic matroid of $G$ such that for every nonempty subfamily $\\mathcal S\\subseteq\\mathcal C$, the edges occurring in exactly one member of $\\mathcal S$ contain a circuit of that matroid.",
+      "title": "Cycle-system existence for the graph drawn in Figure 7 of Corry et al."
+    },
+    "zh": {
+      "contribution": "Lean 目标固定实图的邻接关系，断言存在十二个拟阵的环，使每个非空子族的唯一并集包含一个回路。论文构造的十二个三角形给出所需的见证。",
+      "credit": "图源和图注提问见 Corry、Dochtermann、McClain、Perkinson 和 Yi 的第 25 页。证明所用的锥图构造出自同一作者的第 3.1 节例 (3)，第 8–9 页。",
+      "motivation": "附录图 7 的图注询问一个七顶点图是否具有回路系。实图的中心与六个外点均相邻，因而可直接应用论文的锥图构造。",
+      "statement": "设 $G$ 为图 7 所绘的简单图。中心点编号为 $0$，从最左外点起顺时针编号为 $1,2,3,4,5,6$。不同顶点之间除 $\\{1,4\\}$、$\\{2,5\\}$、$\\{3,6\\}$ 外均相邻。因此 $G$ 为完全四部图 $K_{1,2,2,2}$，即八面体图的锥。$G$ 的图拟阵有一个由 $12$ 个拟阵的环组成的集合 $\\mathcal C$，使得对每个非空子族 $\\mathcal S\\subseteq\\mathcal C$，恰在 $\\mathcal S$ 的一个成员中出现的边所组成的集合包含该图拟阵的一个回路。",
+      "title": "Corry 等人图 7 所绘七顶点图的环系存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042353-F51A-CorryFigure7DrawnGraphCycleSystem",
+  "review_scope": {
+    "boundary_cases": "The unique union excludes edges appearing zero or multiple times. The empty subfamily has no dependence obligation. Singleton and full subfamilies are included. An empty matroid cycle cannot belong to a witnessing system.",
+    "correspondence": {
+      "conclusion": "There is a set of exactly twelve matroid cycles such that the unique union of each nonempty subfamily contains a graphic circuit. The paper’s triangle family moreover consists of circuits.",
+      "correspondence": "The four parts give the exact adjacency. Simple closed-walk edge sets encode circuits, circuit covers encode cycles, and the unique witness expression encodes exactly one selected member. The final subset relation witnesses dependence.",
+      "definitions": "Section 2.1 gives graphic independence by forests, cycles by unions of circuits, and dependence by circuit containment. Definitions 3.1 and 3.3 specify the unique union and cycle-system conditions.",
+      "hypotheses": "The drawing fixes seven vertices with center 0. Its only missing distinct pairs are {1,4}, {2,5}, {3,6}. The center makes the graph connected, giving corank 12 from 18 edges.",
+      "reviewer": "site-review-59OwXALGxOZ7av68Op4rUeM4ckXVZC-Gs-qhLdn-huw",
+      "scope": "The source question concerns circuit-system existence and the frozen written consequence concerns cycle-system existence for the exact drawing. The adjacent corank-ten description and the graph and matroid census have separate coordinates.",
+      "source_statement": "The pinned arXiv:2509.11460v1 caption on p. 25 says “Figure 7. It is not known whether this graph has a circuit system.” This registration states the cycle-system consequence of applying §3.1(3) to the literal drawing."
+    },
+    "dependencies": "Mathematical dependencies are §2.1, Definitions 3.1 and 3.3, and §3.1(3) of the same arXiv revision. The Lean target imports Mathlib for simple graphs, walks, unordered pairs, sets, and finite cardinality.",
+    "domains": "Vertices range over Fin 7 and unordered pairs over Sym2 (Fin 7). Loopless graph walks define the graphic circuits, and the circuit-cover condition ensures valid graph edges in all candidate members. Subfamilies are sets of distinct edge sets.",
+    "nonvacuity": "The pinned cone proof supplies twelve distinct triangles. Each nonempty choice of triangles gives a nonempty choice of outer edges, to which the cyclic-subgraph or forest case of §3.1(3) applies.",
+    "preparer": "site-publication-db7b412a715e8813caa18fb3ca5ec081da0667c0",
+    "reviewer": "site-review-59OwXALGxOZ7av68Op4rUeM4ckXVZC-Gs-qhLdn-huw",
+    "source_sha256": "3efd9504b69f68c2ae0c5bc9721f77037e4e15929de3d8c0556f6531aac7806a",
+    "target_digest": "5858900ab210c2a68f5920fe9a86993379a068188dc8a67ce36408a54c166a6c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott Corry",
+      "Anton Dochtermann",
+      "Solís McClain",
+      "David Perkinson",
+      "Lixing Yi"
+    ],
+    "locator": "Appendix, “Seven-vertex graphs,” Figure 7 and its caption, printed and PDF p. 25. The target uses the simple graph in the drawing. Definitions 3.1 and 3.3 and the cone construction in §3.1(3) appear on pp. 7–9.",
+    "path": "README.md",
+    "prior_credit": "The Figure 7 caption by Corry, Dochtermann, McClain, Perkinson, and Yi raises the existence question. Their §3.1(3) proves the cone construction. Applied at the center of the simple graph drawn in the PDF, the construction supplies the twelve required circuits. The counts in the preceding paragraph describe a different edge count.",
+    "revision": "db7b412a715e8813caa18fb3ca5ec081da0667c0",
+    "sha256": "3efd9504b69f68c2ae0c5bc9721f77037e4e15929de3d8c0556f6531aac7806a"
+  },
+  "source_digest": "3efd9504b69f68c2ae0c5bc9721f77037e4e15929de3d8c0556f6531aac7806a",
+  "sources": {
+    "README.md": {
+      "sha256": "3efd9504b69f68c2ae0c5bc9721f77037e4e15929de3d8c0556f6531aac7806a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- In Figure 7, vertex 0 is the center and vertices 1 through 6 run clockwise\nfrom the left. The nonadjacent pairs among distinct vertices are the three\nopposite pairs of outer vertices. -/\ndef CorryFigureSeven.part (v : Fin 7) : Fin 4 :=\n  if v = 0 then 0\n  else if v = 1 ∨ v = 4 then 1\n  else if v = 2 ∨ v = 5 then 2\n  else 3\n\ndef CorryFigureSeven.graph : SimpleGraph (Fin 7) where\n  Adj u v := CorryFigureSeven.part u ≠ CorryFigureSeven.part v\n  symm := ⟨fun _ _ h => Ne.symm h⟩\n  loopless := ⟨fun _ h => h rfl⟩\n\n/-- A circuit of the graphic matroid is the edge set of a simple cycle. -/\ndef CorryFigureSeven.IsCircuit (D : Set (Sym2 (Fin 7))) : Prop :=\n  ∃ (v : Fin 7) (p : CorryFigureSeven.graph.Walk v v), p.IsCycle ∧ D = p.edgeSet\n\n/-- A matroid cycle is a union of circuits. -/\ndef CorryFigureSeven.IsMatroidCycle (A : Set (Sym2 (Fin 7))) : Prop :=\n  ∀ e ∈ A, ∃ D, CorryFigureSeven.IsCircuit D ∧ e ∈ D ∧ D ⊆ A\n\n/-- Each edge in the unique union occurs in exactly one member of the family. -/\ndef CorryFigureSeven.uniqueUnion (S : Set (Set (Sym2 (Fin 7)))) : Set (Sym2 (Fin 7)) :=\n  {e | ∃! A, A ∈ S ∧ e ∈ A}\n\n/-- The simple graph drawn in Figure 7 has a cycle system. Its corank is 12. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : Set (Set (Sym2 (Fin 7))),\n    C.ncard = 12 ∧\n    (∀ A ∈ C, CorryFigureSeven.IsMatroidCycle A) ∧\n    (∀ S ⊆ C, S.Nonempty →\n      ∃ D, CorryFigureSeven.IsCircuit D ∧ D ⊆ CorryFigureSeven.uniqueUnion S)\n",
+    "state": "preparing",
+    "target_digest": "5858900ab210c2a68f5920fe9a86993379a068188dc8a67ce36408a54c166a6c"
+  },
+  "target_id": "proposition"
+}
