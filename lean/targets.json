@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042353-F51A-CorryFigure7DrawnGraphCycleSystem",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be the simple graph drawn in Figure 7, with center $0$ and outer vertices $1,2,3,4,5,6$ in clockwise order from the leftmost vertex. Distinct vertices are adjacent except for the pairs $\\{1,4\\}$, $\\{2,5\\}$, and $\\{3,6\\}$. Thus $G$ is $K_{1,2,2,2}$, the cone over the octahedral graph. There exists a set $\\mathcal C$ of $12$ cycles of the graphic matroid of $G$ such that for every nonempty subfamily $\\mathcal S\\subseteq\\mathcal C$, the edges occurring in exactly one member of $\\mathcal S$ contain a circuit of that matroid.",
+          "title": "Cycle-system existence for the graph drawn in Figure 7 of Corry et al.",
+          "value": "This asks for a cycle system of a fixed seven-vertex drawing. The spokes through the central vertex realize a circuit system via the cone construction in the same paper."
+        },
+        "zh": {
+          "statement": "设 $G$ 为图 7 所绘的简单图。中心点编号为 $0$，从最左外点起顺时针编号为 $1,2,3,4,5,6$。不同顶点之间除 $\\{1,4\\}$、$\\{2,5\\}$、$\\{3,6\\}$ 外均相邻。因此 $G$ 为完全四部图 $K_{1,2,2,2}$，即八面体图的锥。$G$ 的图拟阵有一个由 $12$ 个拟阵的环组成的集合 $\\mathcal C$，使得对每个非空子族 $\\mathcal S\\subseteq\\mathcal C$，恰在 $\\mathcal S$ 的一个成员中出现的边所组成的集合包含该图拟阵的一个回路。",
+          "title": "Corry 等人图 7 所绘七顶点图的环系存在性",
+          "value": "本题判定一幅固定七顶点图的图拟阵是否有环系。利用中心点的辐条，可以应用原文的锥图构造得到回路系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Scott Corry",
+          "Anton Dochtermann",
+          "Solís McClain",
+          "David Perkinson",
+          "Lixing Yi"
+        ],
+        "locator": "Appendix, “Seven-vertex graphs,” Figure 7 and its caption, printed and PDF p. 25. The target uses the simple graph in the drawing. Definitions 3.1 and 3.3 and the cone construction in §3.1(3) appear on pp. 7–9.",
+        "path": "README.md",
+        "prior_credit": "The Figure 7 caption by Corry, Dochtermann, McClain, Perkinson, and Yi raises the existence question. Their §3.1(3) proves the cone construction. Applied at the center of the simple graph drawn in the PDF, the construction supplies the twelve required circuits. The counts in the preceding paragraph describe a different edge count.",
+        "revision": "db7b412a715e8813caa18fb3ca5ec081da0667c0",
+        "sha256": "3efd9504b69f68c2ae0c5bc9721f77037e4e15929de3d8c0556f6531aac7806a"
+      },
+      "state": "preparing",
+      "target_digest": "5858900ab210c2a68f5920fe9a86993379a068188dc8a67ce36408a54c166a6c"
+    }
+  }
 }
