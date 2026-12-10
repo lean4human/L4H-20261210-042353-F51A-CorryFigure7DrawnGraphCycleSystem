@@ -24,6 +24,30 @@
           "value": "本题判定一幅固定七顶点图的图拟阵是否有环系。利用中心点的辐条，可以应用原文的锥图构造得到回路系。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique union excludes edges appearing zero or multiple times. The empty subfamily has no dependence obligation. Singleton and full subfamilies are included. An empty matroid cycle cannot belong to a witnessing system.",
+        "correspondence": {
+          "conclusion": "There is a set of exactly twelve matroid cycles such that the unique union of each nonempty subfamily contains a graphic circuit. The paper’s triangle family moreover consists of circuits.",
+          "correspondence": "The four parts give the exact adjacency. Simple closed-walk edge sets encode circuits, circuit covers encode cycles, and the unique witness expression encodes exactly one selected member. The final subset relation witnesses dependence.",
+          "definitions": "Section 2.1 gives graphic independence by forests, cycles by unions of circuits, and dependence by circuit containment. Definitions 3.1 and 3.3 specify the unique union and cycle-system conditions.",
+          "hypotheses": "The drawing fixes seven vertices with center 0. Its only missing distinct pairs are {1,4}, {2,5}, {3,6}. The center makes the graph connected, giving corank 12 from 18 edges.",
+          "reviewer": "site-review-59OwXALGxOZ7av68Op4rUeM4ckXVZC-Gs-qhLdn-huw",
+          "scope": "The source question concerns circuit-system existence and the frozen written consequence concerns cycle-system existence for the exact drawing. The adjacent corank-ten description and the graph and matroid census have separate coordinates.",
+          "source_statement": "The pinned arXiv:2509.11460v1 caption on p. 25 says “Figure 7. It is not known whether this graph has a circuit system.” This registration states the cycle-system consequence of applying §3.1(3) to the literal drawing."
+        },
+        "dependencies": "Mathematical dependencies are §2.1, Definitions 3.1 and 3.3, and §3.1(3) of the same arXiv revision. The Lean target imports Mathlib for simple graphs, walks, unordered pairs, sets, and finite cardinality.",
+        "domains": "Vertices range over Fin 7 and unordered pairs over Sym2 (Fin 7). Loopless graph walks define the graphic circuits, and the circuit-cover condition ensures valid graph edges in all candidate members. Subfamilies are sets of distinct edge sets.",
+        "evidence": {
+          "audit_sha256": "87ada3611efaf3430798524576da74354256062b05bfe7ec88d91449f5ec36e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e5b90500dc41d25d29a083c32aa05eb8f7f3e405d5f6ce975ed765dbc38135d"
+        },
+        "nonvacuity": "The pinned cone proof supplies twelve distinct triangles. Each nonempty choice of triangles gives a nonempty choice of outer edges, to which the cyclic-subgraph or forest case of §3.1(3) applies.",
+        "preparer": "site-publication-db7b412a715e8813caa18fb3ca5ec081da0667c0",
+        "reviewer": "site-review-59OwXALGxOZ7av68Op4rUeM4ckXVZC-Gs-qhLdn-huw",
+        "source_sha256": "3efd9504b69f68c2ae0c5bc9721f77037e4e15929de3d8c0556f6531aac7806a",
+        "target_digest": "5858900ab210c2a68f5920fe9a86993379a068188dc8a67ce36408a54c166a6c"
+      },
       "source": {
         "authors": [
           "Scott Corry",
@@ -38,7 +62,7 @@
         "revision": "db7b412a715e8813caa18fb3ca5ec081da0667c0",
         "sha256": "3efd9504b69f68c2ae0c5bc9721f77037e4e15929de3d8c0556f6531aac7806a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5858900ab210c2a68f5920fe9a86993379a068188dc8a67ce36408a54c166a6c"
     }
   }
